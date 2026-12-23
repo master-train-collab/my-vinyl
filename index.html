@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Vinyl</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Vinyl">
+<meta name="theme-color" content="#15130f">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1d1a16;--muted:#6d665c;--line:#e3ddd3;--accent:#c4451c;--on:#fff;--ok:#1f7a3d;--okbg:#e3f4e8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#15130f;--card:#211e19;--ink:#f1ede6;--muted:#a69e91;--line:#38332b;--accent:#ff7a4d;--on:#21100a;--ok:#7fdc9b;--okbg:#17331f}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 60px}
+header{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+h1{margin:0 0 8px;font-size:24px;display:flex;justify-content:space-between;align-items:baseline}
+h1 small{font-size:13px;color:var(--muted);font-weight:400}
+h2{margin:0 0 12px;font-size:20px}
+input,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+button,.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font-weight:600;cursor:pointer;display:inline-block;text-align:center}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.row>*{flex:1}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.tile{padding:0;overflow:hidden;text-align:left;font-weight:400}
+.cover{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:40px}
+.tile div.t{padding:8px 10px}.tile b{display:block}.muted,.tile span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);text-align:center;padding:30px 10px}
+dialog{width:min(520px,94vw);max-height:90dvh;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:18px;overflow:auto}
+dialog::backdrop{background:#000a}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.have{background:var(--okbg);color:var(--ok);border-radius:10px;padding:12px;font-weight:700;margin-bottom:12px}
+.match{display:block;width:100%;text-align:left;margin-top:8px;font-weight:400}
+video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.preview{width:180px;margin:0 auto;border-radius:10px}
+ol{padding-left:0;list-style:none}ol li{padding:4px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:30px;text-align:center}
+</style></head><body>
+<div class="wrap">
+<header>
+  <h1>My Vinyl <small id="status"></small></h1>
+  <input id="q" type="search" placeholder="Search artist, album, track, barcode" autocomplete="off" autocorrect="off">
+  <div class="row"><button class="primary" id="scan">Scan barcode</button><button id="add">Add record</button></div>
+</header>
+<div id="grid"></div>
+<footer class="row">
+  <button id="backup">Back up</button>
+  <label class="btn" style="margin:0;color:inherit;font-size:16px">Restore<input id="restore" type="file" accept=".json,application/json" hidden></label>
+  <button id="account" hidden>Sign in to sync</button>
+</footer>
+<p class="muted" style="text-align:center">Record details from MusicBrainz</p>
+</div>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
